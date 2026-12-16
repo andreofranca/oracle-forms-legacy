@@ -16,3 +16,20 @@ Parte do portfólio de André de Oliveira França — Especialista Oracle | Dese
 2. **Regra de negócio duplicada é dívida.** Tela, relatório e API precisam ler da mesma fonte.
 3. **Migração por fatias.** Uma funcionalidade por vez, com caminho de volta.
 4. **Medir antes e depois.** Performance e erro em produção decidem a próxima fatia.
+
+## Arquitetura da modernização
+
+```mermaid
+flowchart LR
+    F[Forms & Reports<br/>em produção] -->|1 extrai regra| PK[Package PL/SQL<br/>fonte única]
+    PK --> F
+    PK -->|2 expõe| API[API REST / APEX]
+    API --> N[Nova tela]
+    F -.->|3 aposenta por fatia| N
+```
+
+## O que este projeto demonstra
+
+- Estratégia de modernização de legado sem big bang
+- Análise de impacto e migração de regra de tela para o banco
+- Decisão técnica baseada em risco, não em moda
